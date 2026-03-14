@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-[#04080f] text-slate-200;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #070d1a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #f59e0b44;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(251, 191, 36, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(251, 191, 36, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .corner-bracket {
+    position: relative;
+  }
+
+  .corner-bracket::before,
+  .corner-bracket::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: #f59e0b;
+    border-style: solid;
+  }
+
+  .corner-bracket::before {
+    top: 0;
+    left: 0;
+    border-width: 2px 0 0 2px;
+  }
+
+  .corner-bracket::after {
+    top: 0;
+    right: 0;
+    border-width: 2px 2px 0 0;
+  }
+
+  .corner-bracket-bottom::before,
+  .corner-bracket-bottom::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: #f59e0b;
+    border-style: solid;
+  }
+
+  .corner-bracket-bottom::before {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 2px 2px;
+  }
+
+  .corner-bracket-bottom::after {
+    bottom: 0;
+    right: 0;
+    border-width: 0 2px 2px 0;
+  }
+
+  .status-badge-valid {
+    @apply bg-emerald-500/10 text-emerald-400 border border-emerald-500/30;
+  }
+
+  .status-badge-invalid {
+    @apply bg-red-500/10 text-red-400 border border-red-500/30;
+  }
+
+  .status-badge-used {
+    @apply bg-amber-500/10 text-amber-400 border border-amber-500/30;
+  }
+
+  .status-badge-wrong {
+    @apply bg-orange-500/10 text-orange-400 border border-orange-500/30;
+  }
+
+  .btn-primary {
+    @apply bg-amber-500 hover:bg-amber-400 text-navy-950 font-semibold font-mono
+           px-6 py-3 transition-all duration-200 uppercase tracking-widest text-sm
+           active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply border border-amber-500/30 hover:border-amber-500 text-amber-500
+           hover:bg-amber-500/10 font-mono px-6 py-3 transition-all duration-200
+           uppercase tracking-widest text-sm active:scale-95;
+  }
+
+  .input-field {
+    @apply bg-navy-800 border border-slate-700 focus:border-amber-500
+           text-slate-200 font-mono px-4 py-3 outline-none w-full
+           placeholder:text-slate-600 transition-colors duration-200;
+  }
+
+  .panel {
+    @apply bg-navy-900 border border-slate-800 p-6;
+  }
+
+  .label-text {
+    @apply text-xs font-mono uppercase tracking-widest text-slate-500;
+  }
+}
